@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Example script to test function calling with the vLLM server.
-# Before running this script, make sure to start the vLLM server with an LLM-jp-4.1 model loaded.
+# Before running this script, make sure to start the vLLM server with an LLM-jp-4.2 model loaded.
 # See README.md for the vllm serve command with the llm-jp-vllm plugin.
 
 # This request provides a get_current_time function that takes a location as an argument.
@@ -11,7 +11,7 @@
 curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "llm-jp/llm-jp-4.1-8b-thinking",
+    "model": "llm-jp/llm-jp-4.2-8b-thinking",
     "messages": [
       {
         "role": "user",

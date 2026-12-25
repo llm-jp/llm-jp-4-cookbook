@@ -1,4 +1,4 @@
-# LLM-jp-4.1 examples for Transformers
+# LLM-jp-4.1/4.2 examples for Transformers
 
 Use **Transformers 5.0.0 or later**. [5.0.0](https://github.com/huggingface/transformers/releases/tag/v5.0.0)
 is the oldest official release with the `parse_response` API used by these
@@ -13,7 +13,7 @@ uv sync --locked
 uv run --locked example_basic.py
 ```
 
-The default model is `llm-jp/llm-jp-4.1-8b-thinking`, loaded in `bfloat16` with
+The default model is `llm-jp/llm-jp-4.2-8b-thinking`, loaded in `bfloat16` with
 `device_map="auto"`. The script prints the prompt, token IDs, decoded response,
 reasoning and final content, and token-level Harmony messages. The model's
 custom tokenizer and parsers require `trust_remote_code=True`.

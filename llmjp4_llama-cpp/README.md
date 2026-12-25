@@ -1,6 +1,6 @@
-# LLM-jp-4.1 examples for llama.cpp
+# LLM-jp-4.1/4.2 examples for llama.cpp
 
-Run LLM-jp-4.1 GGUF models with
+Run LLM-jp-4.1/4.2 GGUF models with
 [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp).
 
 Use **v0.6.0 or later**. [v0.6.0](https://github.com/ggml-org/llama.cpp/releases/tag/v0.6.0)
@@ -16,11 +16,11 @@ Install llama.cpp by following the
 
 ## Chat from the command line
 
-Use `llama cli` to chat with an LLM-jp-4.1 GGUF model from the command line.
+Use `llama cli` to chat with an LLM-jp-4.2 GGUF model from the command line.
 The `-hf` option downloads the selected GGUF model from Hugging Face and caches it.
 
 ```bash
-llama cli -hf llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M
+llama cli -hf llm-jp/llm-jp-4.2-8b-thinking-GGUF:Q4_K_M
 ```
 
 ## OpenAI-compatible local server
@@ -28,8 +28,8 @@ llama cli -hf llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M
 Use `llama serve` to launch a local server with an OpenAI-compatible API.
 
 ```bash
-llama serve -hf llm-jp/llm-jp-4.1-8b-thinking-gguf:Q4_K_M \
-    --alias llm-jp-4.1-8b-thinking \
+llama serve -hf llm-jp/llm-jp-4.2-8b-thinking-GGUF:Q4_K_M \
+    --alias llm-jp-4.2-8b-thinking \
     --host 127.0.0.1 \
     --port 8080
 ```
@@ -40,7 +40,7 @@ After starting the server, send chat completion requests to `http://127.0.0.1:80
 curl http://127.0.0.1:8080/v1/chat/completions \
     -H "Content-Type: application/json" \
     -d '{
-        "model": "llm-jp-4.1-8b-thinking",
+        "model": "llm-jp-4.2-8b-thinking",
         "messages": [
             {"role": "user", "content": "Tell me about Transformer-based language models"}
         ],

@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-This repository is a cookbook for running LLM-jp-4.1 models with Transformers,
+This repository is a cookbook for running LLM-jp-4.1/4.2 models with Transformers,
 vLLM, and llama.cpp. Keep examples small, readable, and runnable on their own.
 The root [README.md](README.md) is the user-facing entry point; this file covers
 maintenance and agent workflows.
@@ -57,7 +57,7 @@ The vLLM project requires vLLM 0.30.0 or later and `llm-jp-vllm` 0.1.1 or later
 from PyPI. Keep the minimum versions and lockfile consistent, and check parser
 compatibility when upgrading either package.
 
-LLM-jp-4.1 GGUF models require upstream llama.cpp v0.6.0 or later for the
+LLM-jp-4.1/4.2 GGUF models require upstream llama.cpp v0.6.0 or later for the
 Harmony chat parser. Document minimum stable releases, excluding pre-releases.
 
 ## Implementation guidance

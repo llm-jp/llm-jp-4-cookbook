@@ -1,6 +1,6 @@
 # LLM-jp-4 Series Cookbook
 
-Examples for running LLM-jp-4.0/4.1 models with Hugging Face Transformers, vLLM, and
+Examples for running LLM-jp-4.0/4.1/4.2 models with Hugging Face Transformers, vLLM, and
 llama.cpp, including chat templates, reasoning output, and Harmony message parsing.
 
 Author: Yusuke Oda (@odashi)
@@ -13,7 +13,10 @@ Author: Yusuke Oda (@odashi)
 | vLLM | Run inference in Python or serve a chat API with llm-jp-vllm. | [Basic example](llmjp4_vllm/example_basic.py), [setup and server guide](llmjp4_vllm/README.md) |
 | llama.cpp | Run GGUF models with a command-line chat client or local server. | [Installation and usage guide](llmjp4_llama-cpp/README.md) |
 
-The Python examples use `llm-jp/llm-jp-4.1-8b-thinking` by default. Each Python
+LLM-jp-4.2 and 4.1 use the same setup and commands. To use 4.1, replace
+`4.2` with `4.1` in model IDs, server aliases, and client requests.
+
+The Python examples use `llm-jp/llm-jp-4.2-8b-thinking` by default. Each Python
 runtime has its own dependency manifest and lockfile; there is no root Python
 project. Install and run commands from the runtime directory you choose.
 
@@ -30,15 +33,14 @@ Use the following minimum official stable releases **or later**.
 
 ## Using LLM-jp-4.0 models
 
-LLM-jp-4.1 is backward-compatible with the 4.0 series and is the default in this
-cookbook. To use a 4.0 model with the Python examples or vLLM server, replace
-`llm-jp/llm-jp-4.1-8b-thinking` with `llm-jp/llm-jp-4-8b-thinking` in the model
+To use a 4.0 model with the Python examples or vLLM server, replace
+`llm-jp/llm-jp-4.2-8b-thinking` with `llm-jp/llm-jp-4-8b-thinking` in the model
 loading calls, server command, and client requests. The 4.0 repository names use
 `llm-jp-4-`, not `llm-jp-4.0-`. Keep the bundled tokenizer and parser settings.
 Tool-calling improvements are part of 4.1; the function-calling examples target
-4.1 models.
+4.1 and 4.2 models.
 
-The llama.cpp instructions target 4.1 GGUF files. Original 4.0 GGUF chat
+The llama.cpp instructions target 4.1 and 4.2 GGUF files. Original 4.0 GGUF chat
 templates lack the declaration needed to select the LLM-jp-4.1 Harmony parser.
 
 ## Run the Python examples
@@ -111,7 +113,7 @@ After installing the vLLM project's dependencies, run this command from
 `llmjp4_vllm`:
 
 ```bash
-uv run --locked vllm serve llm-jp/llm-jp-4.1-8b-thinking \
+uv run --locked vllm serve llm-jp/llm-jp-4.2-8b-thinking \
     --reasoning-parser llmjp4 \
     --reasoning-parser-plugin llm_jp_vllm.llmjp4 \
     --enable-auto-tool-choice \
@@ -167,7 +169,7 @@ chat template for the thinking model.
 
 When adapting the examples:
 
-- **Load the bundled tokenizer.** LLM-jp-4.1 uses a custom Unigram byte-fallback
+- **Load the bundled tokenizer.** LLM-jp-4.1 and 4.2 use a custom Unigram byte-fallback
   tokenizer with a vocabulary converted from llm-jp-tokenizer v4.0. The Python
   examples use `trust_remote_code=True` to load it. Do not substitute the
   `openai-harmony` tokenizer; its token IDs differ.
