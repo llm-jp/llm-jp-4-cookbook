@@ -1,6 +1,6 @@
-# LLM-jp-4.1 examples for vLLM
+# LLM-jp-4.1/4.2 examples for vLLM
 
-Run LLM-jp-4.1 models with vLLM and the
+Run LLM-jp-4.1/4.2 models with vLLM and the
 [llm-jp-vllm](https://github.com/llm-jp/llm-jp-vllm) parser library.
 
 ## Setup
@@ -29,7 +29,7 @@ From this directory:
 uv run --locked example_basic.py
 ```
 
-The example loads `llm-jp/llm-jp-4.1-8b-thinking` in `bfloat16`, generates a response
+The example loads `llm-jp/llm-jp-4.2-8b-thinking` in `bfloat16`, generates a response
 to a Japanese prompt, and prints decoded output and Harmony messages. Edit the
 model, messages, reasoning effort, or sampling settings in the script to adapt it.
 
@@ -43,7 +43,7 @@ in that reconstructed sequence. Output is decoded with the model tokenizer.
 From this directory:
 
 ```bash
-uv run --locked vllm serve llm-jp/llm-jp-4.1-8b-thinking \
+uv run --locked vllm serve llm-jp/llm-jp-4.2-8b-thinking \
     --trust-remote-code \
     --reasoning-parser llmjp4 \
     --reasoning-parser-plugin llm_jp_vllm.llmjp4 \
